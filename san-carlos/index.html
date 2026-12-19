@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geriatría UC · San Carlos de Apoquindo</title>
+<!-- San Carlos ya no es una app aparte: esta página lleva a la app única con la UGA elegida.
+     Mantenerla: el afiche QR apunta aquí. Última versión completa: historial de git. -->
+<noscript><meta http-equiv="refresh" content="0;url=../index.html#uga"></noscript>
+<style>body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;margin:0;padding:32px 20px;background:#f4f6f9;color:#1b2430}a{color:#003366;font-weight:600}</style>
+</head>
+<body>
+<p>La guía de San Carlos ahora está en la app de Geriatría UC. <a href="../index.html#uga">Abrir la guía</a></p>
+<script>
+/* Traspasa una sola vez lo guardado en este celular (claves "sca:") a la app única. No borra lo original. */
+try {
+  const get = k => JSON.parse(localStorage.getItem(k) || 'null'), set = (k, v) => localStorage.setItem(k, JSON.stringify(v));
+  if (!get('sca:traspasado')) {
+    const ren = { 'Secretarías Geriatría': 'Secretarias', 'Especialistas de turno por servicio': 'Especialistas de turno', 'Urgencia': 'Urgencias' };
+    const viejo = get('sca:dir');
+    if (viejo) {
+      const d = get('dir') || {};
+      Object.keys(viejo).forEach(s => {
+        const n = ren[s] || s, l = d[n] = Array.isArray(d[n]) ? d[n] : [];
+        (viejo[s] || []).forEach(c => { if (!l.some(x => x.n === c.n && (x.t || '') === (c.t || ''))) l.push(c); });
+      });
+      set('dir', d);
+    }
+    const links = get('sca:links');
+    if (links) { const l = get('links') || []; links.forEach(x => { if (!l.some(y => y.u === x.u)) l.push(x); }); set('links', l); }
+    if (get('sca:calLink') && !get('calLink')) set('calLink', get('sca:calLink'));
+    set('sca:traspasado', true);
+  }
+} catch (e) {}
+location.replace('../index.html#uga');
+</script>
+</body>
+</html>
